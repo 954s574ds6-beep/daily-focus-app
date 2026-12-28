@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="التركيز اليومي">
+<link rel="manifest" href="manifest.webmanifest">
+<title>التركيز اليومي | Daily Focus</title>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--panel:#101a2a;--panel2:#142238;--blue:#4e91f7;--blue2:#82b5ff;--silver:#c8d2e2;--muted:#8290a6;--green:#46c6a0;--line:#25354b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3150 0,transparent 48%),var(--bg);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:520px;margin:auto;padding:22px 19px 105px}.top{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 26px}.brand{font-size:21px;font-weight:750;letter-spacing:-.4px}.sub{font-size:12px;color:var(--muted);margin-top:5px}.lang{border:1px solid var(--line);background:#101a2a;color:var(--silver);border-radius:12px;padding:9px 12px;font-size:12px}
+.screen{display:none}.screen.active{display:block}.hero{text-align:center;padding:8px 0 16px}.phase{color:var(--blue2);font-size:14px;font-weight:650;margin-bottom:15px}.dial{width:min(74vw,290px);height:min(74vw,290px);margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--blue) var(--progress,0%),#233149 0);box-shadow:0 0 55px #2467b522}.dial:before{content:"";position:absolute;inset:10px;border-radius:50%;background:linear-gradient(145deg,#101b2c,#0b1321);border:1px solid #263750}.clock{position:relative;font-size:clamp(47px,14vw,65px);font-weight:300;letter-spacing:1px;font-variant-numeric:tabular-nums}.status{position:relative;color:var(--muted);font-size:12px;margin-top:6px}.hint{color:var(--muted);font-size:13px;margin:0 0 22px}.controls{display:grid;grid-template-columns:1fr 1.15fr;gap:11px}.btn{border:0;border-radius:15px;padding:16px 12px;font-weight:700}.primary{background:linear-gradient(135deg,#347fe8,#5b9df8);color:white;box-shadow:0 8px 24px #347fe833}.secondary{background:var(--panel2);color:var(--silver);border:1px solid #293a53}.skip{display:block;margin:16px auto 22px;background:none;border:0;color:var(--muted);font-size:13px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.card{background:linear-gradient(145deg,#111d30,#0d1726);border:1px solid var(--line);border-radius:18px;padding:15px}.tile small,.muted{color:var(--muted);font-size:12px}.tile strong{display:block;font-size:23px;margin-top:6px}.section-title{font-size:25px;margin:8px 0 20px}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}.stat-num{font-size:29px;font-weight:750;margin:12px 0 4px}.chart{height:175px;display:flex;align-items:end;justify-content:space-around;gap:9px;padding:18px 6px 0}.bar-wrap{height:100%;display:flex;flex:1;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:min(27px,70%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(#78b2ff,#347fe8)}.bar-label{font-size:10px;color:var(--muted)}.goal-number{font-size:43px;font-weight:750;margin:12px 0}.progress{height:9px;border-radius:20px;background:#25354b;overflow:hidden;margin:14px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#347fe8,#82b5ff);border-radius:20px}.step{display:flex;justify-content:space-between;align-items:center;margin-top:17px}.step button{background:#1d2d44;color:white;border:1px solid var(--line);border-radius:10px;width:38px;height:36px}.setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:10px}.setting:last-child{border:0}.setting label{font-size:14px}.setting input[type=number]{width:72px;background:#0a1321;border:1px solid var(--line);border-radius:10px;color:white;padding:9px;text-align:center}.setting input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}.save{width:100%;margin-top:17px}.nav{position:fixed;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0a111eeF;border-top:1px solid #1d2b40;backdrop-filter:blur(18px);display:flex;justify-content:center;z-index:5}.navin{width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{border:0;background:none;color:#74849c;padding:8px 2px;border-radius:12px;font-size:11px}.nav button span{display:block;font-size:20px;margin-bottom:4px}.nav button.active{color:var(--blue2);background:#172942}.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:#1a2b43;border:1px solid #385577;padding:12px 17px;border-radius:13px;z-index:10;display:none;white-space:nowrap;font-size:13px}.ltr{direction:ltr}.empty{color:var(--muted);font-size:13px;text-align:center;padding:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand" id="brand">التركيز اليومي</div><div class="sub" data-i="subtitle">مساحة هادئة لإنجاز أفضل</div></div><button class="lang" id="langBtn">EN</button></header>
+
+<section class="screen active" id="timerScreen">
+ <div class="hero">
+  <div class="phase" id="phase">وقت التركيز</div>
+  <div class="dial" id="dial"><div><div class="clock" id="clock">25:00</div><div class="status" id="status">جاهز للبدء</div></div></div>
+  <p class="hint" id="hint">ابتعد عن المشتتات وركز على هدفك</p>
+ </div>
+ <div class="controls"><button class="btn secondary" id="reset">↺ إعادة ضبط</button><button class="btn primary" id="start">▶ ابدأ</button></div>
+ <button class="skip" id="skip">تخطي المرحلة ←</button>
+ <div class="quick"><div class="tile"><small data-i="todaySessions">جلسات اليوم</small><strong id="homeSessions">0</strong></div><div class="tile"><small data-i="todayMinutes">دقائق التركيز اليوم</small><strong id="homeMinutes">0</strong></div></div>
+</section>
+
+<section class="screen" id="statsScreen">
+ <h1 class="section-title" data-i="statsTitle">إحصائياتك</h1>
+ <div class="stats-grid"><div class="card"><div class="muted" data-i="completedToday">جلسات مكتملة اليوم</div><div class="stat-num" id="statSessions">0</div></div><div class="card"><div class="muted" data-i="minutesToday">دقائق التركيز اليوم</div><div class="stat-num" id="statMinutes">0</div></div></div>
+ <div class="card"><b data-i="weekTitle">التركيز خلال آخر 7 أيام</b><div class="chart" id="chart"></div></div>
+ <p class="muted" style="line-height:1.8;margin-top:15px" data-i="tip">الاستمرارية أهم من الكمال. جلسة واحدة جيدة تصنع فرقاً.</p>
+</section>
+
+<section class="screen" id="goalsScreen">
+ <h1 class="section-title" data-i="goalsTitle">أهدافك</h1>
+ <div class="card"><div class="muted" data-i="dailyTarget">هدف الجلسات اليومي</div><div class="goal-number"><span id="goalDone">0</span><span class="muted" style="font-size:16px"> / <span id="goalTotal">8</span></span></div><div class="progress"><i id="goalBar" style="width:0%"></i></div><div class="step"><span data-i="adjustGoal">تعديل الهدف</span><div><button id="goalMinus">−</button> <button id="goalPlus">+</button></div></div></div>
+ <p class="muted" style="line-height:1.8;margin-top:15px" data-i="encourage">ابدأ بخطوة صغيرة، وامنح انتباهك ما يستحقه.</p>
+</section>
+
+<section class="screen" id="settingsScreen">
+ <h1 class="section-title" data-i="settingsTitle">الإعدادات</h1>
+ <div class="card">
+  <div class="setting"><label data-i="focusDuration">مدة التركيز (دقيقة)</label><input type="number" id="focusMin" min="1" max="180" value="25"></div>
+  <div class="setting"><label data-i="shortDuration">الراحة القصيرة (دقيقة)</label><input type="number" id="shortMin" min="1" max="60" value="5"></div>
+  <div class="setting"><label data-i="longDuration">الراحة الطويلة (دقيقة)</label><input type="number" id="longMin" min="1" max="90" value="15"></div>
+  <div class="setting"><label data-i="longEvery">راحة طويلة كل جلسات</label><input type="number" id="longEvery" min="2" max="8" value="4"></div>
+  <div class="setting"><label data-i="sound">صوت التنبيه</label><input type="checkbox" id="sound" checked></div>
+  <div class="setting"><label data-i="notifications">إشعارات عند انتهاء الجلسة</label><input type="checkbox" id="notify" checked></div>
+  <button class="btn primary save" id="saveSettings" data-i="save">حفظ الإعدادات</button>
+ </div>
+ <p class="muted" style="line-height:1.8;margin-top:14px" data-i="localNote">بيانات جلساتك محفوظة على هذا الجهاز فقط.</p>
+</section>
+</div>
+
+<nav class="nav"><div class="navin">
+<button class="active" data-screen="timer"><span>◷</span><i data-i="navTimer">المؤقت</i></button>
+<button data-screen="stats"><span>▥</span><i data-i="navStats">الإحصائيات</i></button>
+<button data-screen="goals"><span>◎</span><i data-i="navGoals">الأهداف</i></button>
+<button data-screen="settings"><span>⚙</span><i data-i="navSettings">الإعدادات</i></button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const translations={
+ ar:{brand:"التركيز اليومي",subtitle:"مساحة هادئة لإنجاز أفضل",focus:"وقت التركيز",short:"استراحة قصيرة",long:"استراحة طويلة",ready:"جاهز للبدء",running:"جلسة جارية",focusHint:"ابتعد عن المشتتات وركز على هدفك",breakHint:"خذ نفساً واستمتع باستراحة قصيرة",start:"▶ ابدأ",pause:"Ⅱ إيقاف مؤقت",reset:"↺ إعادة ضبط",skip:"تخطي المرحلة ←",todaySessions:"جلسات اليوم",todayMinutes:"دقائق التركيز اليوم",statsTitle:"إحصائياتك",completedToday:"جلسات مكتملة اليوم",minutesToday:"دقائق التركيز اليوم",weekTitle:"التركيز خلال آخر 7 أيام",tip:"الاستمرارية أهم من الكمال. جلسة واحدة جيدة تصنع فرقاً.",goalsTitle:"أهدافك",dailyTarget:"هدف الجلسات اليومي",adjustGoal:"تعديل الهدف",encourage:"ابدأ بخطوة صغيرة، وامنح انتباهك ما يستحقه.",settingsTitle:"الإعدادات",focusDuration:"مدة التركيز (دقيقة)",shortDuration:"الراحة القصيرة (دقيقة)",longDuration:"الراحة الطويلة (دقيقة)",longEvery:"راحة طويلة كل جلسات",sound:"صوت التنبيه",notifications:"إشعارات عند انتهاء الجلسة",save:"حفظ الإعدادات",localNote:"بيانات جلساتك محفوظة على هذا الجهاز فقط.",navTimer:"المؤقت",navStats:"الإحصائيات",navGoals:"الأهداف",navSettings:"الإعدادات",congrats:"أحسنت! انتهت جلسة التركيز. حان وقت الراحة.",breakDone:"انتهت الراحة. مستعد لجلسة تركيز جديدة؟",saved:"تم حفظ الإعدادات",notifyDenied:"لم يتم السماح بالإشعارات من المتصفح."},
+ en:{brand:"Daily Focus",subtitle:"A calm space for better progress",focus:"Focus time",short:"Short break",long:"Long break",ready:"READY WHEN YOU ARE",running:"SESSION IN PROGRESS",focusHint:"Step away from distractions and focus",breakHint:"Take a breath and enjoy your break",start:"▶ Start",pause:"Ⅱ Pause",reset:"↺ Reset",skip:"Skip phase →",todaySessions:"Sessions today",todayMinutes:"Focus minutes today",statsTitle:"Your Statistics",completedToday:"Completed sessions today",minutesToday:"Focus minutes today",weekTitle:"Focus over the last 7 days",tip:"Consistency beats perfection. One good session makes a difference.",goalsTitle:"Your Goals",dailyTarget:"Daily session target",adjustGoal:"Adjust daily goal",encourage:"Start small, and give your attention what deserves it.",settingsTitle:"Settings",focusDuration:"Focus duration (minutes)",shortDuration:"Short break (minutes)",longDuration:"Long break (minutes)",longEvery:"Long break every N sessions",sound:"Alert sound",notifications:"Notify when session ends",save:"Save settings",localNote:"Your session data is stored on this device only.",navTimer:"Timer",navStats:"Stats",navGoals:"Goals",navSettings:"Settings",congrats:"Great work! Focus session complete. Time for a break.",breakDone:"Break complete. Ready for another focus session?",saved:"Settings saved",notifyDenied:"Notifications were not allowed by the browser."}
+};
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem("df.lang")||"ar";
+let settings=JSON.parse(localStorage.getItem("df.settings")||'{"focus":25,"short":5,"long":15,"every":4,"sound":true,"notify":true,"goal":8}');
+let sessions=JSON.parse(localStorage.getItem("df.sessions")||"[]");
+let phase="focus",remaining=settings.focus*60,running=false,endAt=null,interval=null;
+function tr(k){return translations[lang][k]||k}
+function save(){localStorage.setItem("df.settings",JSON.stringify(settings));localStorage.setItem("df.sessions",JSON.stringify(sessions))}
+function dateKey(d){let x=new Date(d);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
+function today(){return sessions.filter(s=>dateKey(s.date)===dateKey(Date.now()))}
+function duration(){return (phase==="focus"?settings.focus:phase==="short"?settings.short:settings.long)*60}
+function fmt(n){n=Math.max(0,Math.ceil(n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function render(){
+ $("brand").textContent=tr("brand");$("phase").textContent=tr(phase);$("clock").textContent=fmt(remaining);$("status").textContent=running?tr("running"):tr("ready");$("hint").textContent=phase==="focus"?tr("focusHint"):tr("breakHint");
+ $("start").textContent=running?tr("pause"):tr("start");$("reset").textContent=tr("reset");$("skip").textContent=tr("skip");
+ const p=100*(1-remaining/duration());$("dial").style.setProperty("--progress",p+"%");
+ const t=today();$("homeSessions").textContent=t.length;$("homeMinutes").textContent=Math.round(t.reduce((a,s)=>a+s.duration,0)/60);
+ $("statSessions").textContent=t.length;$("statMinutes").textContent=Math.round(t.reduce((a,s)=>a+s.duration,0)/60);
+ $("goalDone").textContent=t.length;$("goalTotal").textContent=settings.goal;$("goalBar").style.width=Math.min(100,t.length/settings.goal*100)+"%";
+ drawChart();
+}
+function drawChart(){
+ const c=$("chart");c.innerHTML="";let max=1;
+ const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let sum=sessions.filter(s=>dateKey(s.date)===dateKey(d)).reduce((a,s)=>a+s.duration,0)/60;days.push({d,sum});max=Math.max(max,sum)}
+ days.forEach(o=>{let wrap=document.createElement("div");wrap.className="bar-wrap";let bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(2,o.sum/max*125)+"px";bar.title=Math.round(o.sum)+" min";let lab=document.createElement("div");lab.className="bar-label";lab.textContent=o.d.d.toLocaleDateString(lang==="ar"?"ar-EG":"en-US",{weekday:"short"});wrap.append(bar,lab);c.append(wrap)})
+}
+function notify(title,body){if(settings.notify&&"Notification"in window&&Notification.permission==="granted")new Notification(title,{body});if(settings.sound){try{let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=740;g.gain.value=.08;o.start();o.stop(a.currentTime+.22)}catch(e){}}}
+function finish(){
+ running=false;clearInterval(interval);interval=null;
+ if(phase==="focus"){sessions.push({date:Date.now(),duration:settings.focus*60});save();notify(tr("brand"),tr("congrats"));let count=sessions.length;phase=count%settings.every===0?"long":"short"}
+ else{notify(tr("brand"),tr("breakDone"));phase="focus"}
+ remaining=duration();endAt=null;render();
+}
+function tick(){if(!running||!endAt)return;remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(remaining<=0)finish();else render()}
+function start(){if(running){running=false;clearInterval(interval);interval=null;remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));endAt=null}
+ else{if(remaining<=0)remaining=duration();running=true;endAt=Date.now()+remaining*1000;interval=setInterval(tick,250)}render()}
+function reset(){running=false;clearInterval(interval);interval=null;endAt=null;remaining=settings.focus*60;phase="focus";render()}
+function skip(){running=false;clearInterval(interval);interval=null;phase=phase==="focus"?"short":"focus";remaining=duration();endAt=null;render()}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("langBtn").textContent=lang==="ar"?"EN":"عربي";document.querySelectorAll("[data-i]").forEach(el=>el.textContent=tr(el.dataset.i));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===current));render()}
+let current="timer";
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{current=b.dataset.screen;document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(current+"Screen").classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));});
+$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("df.lang",lang);applyLang()};
+$("start").onclick=start;$("reset").onclick=reset;$("skip").onclick=skip;
+$("goalMinus").onclick=()=>{settings.goal=Math.max(1,settings.goal-1);save();render()};$("goalPlus").onclick=()=>{settings.goal=Math.min(30,settings.goal+1);save();render()};
+$("saveSettings").onclick=async()=>{
+ settings.focus=clamp($("focusMin").value,1,180,25);settings.short=clamp($("shortMin").value,1,60,5);settings.long=clamp($("longMin").value,1,90,15);settings.every=clamp($("longEvery").value,2,8,4);settings.sound=$("sound").checked;settings.notify=$("notify").checked;
+ if(settings.notify&&"Notification"in window&&Notification.permission==="default"){let p=await Notification.requestPermission();if(p!=="granted")toast(tr("notifyDenied"))}
+ if(!running){phase="focus";remaining=settings.focus*60}save();render();toast(tr("saved"));
+};
+function clamp(v,min,max,def){v=parseInt(v,10);return Number.isFinite(v)?Math.min(max,Math.max(min,v)):def}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function init(){ $("focusMin").value=settings.focus;$("shortMin").value=settings.short;$("longMin").value=settings.long;$("longEvery").value=settings.every;$("sound").checked=settings.sound;$("notify").checked=settings.notify;applyLang();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});init();
+</script>
+</body></html>

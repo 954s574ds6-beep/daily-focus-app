@@ -1,0 +1,10 @@
+{
+  "name": "التركيز اليومي | Daily Focus",
+  "short_name": "التركيز اليومي",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d17",
+  "theme_color": "#080d17",
+  "lang": "ar",
+  "icons": []
+}
